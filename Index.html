@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Tech Gurukul – Complete System</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Segoe UI, sans-serif;
+ background:#0e1024;
+ color:#fff;
+}
+header{
+ padding:15px;
+ text-align:center;
+ font-size:22px;
+ font-weight:bold;
+ background:linear-gradient(90deg,#4a00e0,#8e2de2);
+}
+nav{
+ display:flex;
+ overflow:auto;
+ background:#16194a;
+}
+nav button{
+ flex:1;
+ padding:12px;
+ background:none;
+ border:none;
+ color:#fff;
+ cursor:pointer;
+}
+nav button:hover{background:#2c3080}
+
+section{display:none;padding:15px;animation:fade .3s}
+section.active{display:block}
+
+@keyframes fade{
+ from{opacity:0;transform:translateY(10px)}
+ to{opacity:1;transform:translateY(0)}
+}
+
+.card{
+ background:#1a1d4d;
+ padding:15px;
+ border-radius:10px;
+ margin-bottom:15px;
+}
+
+textarea,input,select{
+ width:100%;
+ background:#0e1024;
+ color:#fff;
+ border:1px solid #555;
+ border-radius:6px;
+ padding:10px;
+ margin-top:8px;
+}
+
+button.action{
+ background:#8e2de2;
+ border:none;
+ color:#fff;
+ padding:10px 15px;
+ border-radius:6px;
+ margin-top:10px;
+}
+
+.desktop{
+ background:#0b0d1c;
+ padding:10px;
+ border-radius:8px;
+ min-height:180px;
+}
+.file{
+ display:inline-block;
+ background:#23265e;
+ padding:8px;
+ border-radius:6px;
+ margin:5px;
+}
+
+.progress{
+ background:#333;
+ border-radius:10px;
+ overflow:hidden;
+ height:10px;
+}
+.progress div{
+ background:#8e2de2;
+ height:100%;
+ width:0%;
+}
+</style>
+</head>
+
+<body>
+
+<header>🧠 AI TECH GURUKUL – Digital Gurukul</header>
+
+<nav>
+<button onclick="openTab('home')">Home</button>
+<button onclick="openTab('courses')">Courses</button>
+<button onclick="openTab('practice')">Practice</button>
+<button onclick="openTab('editor')">Editor</button>
+<button onclick="openTab('test')">Test</button>
+<button onclick="openTab('certificate')">Certificate</button>
+</nav>
+
+<section id="home" class="active">
+<div class="card">
+<h3>गुरुकुल दर्शन</h3>
+<p>
+यह एक ऐसा AI Gurukul है जहाँ—  
+पहले सिखाया जाता है,  
+फिर अभ्यास कराया जाता है,  
+फिर परीक्षा,  
+और अंत में प्रमाण-पत्र।
+</p>
+<div class="progress"><div id="prog"></div></div>
+</div>
+</section>
+
+<section id="courses">
+<div class="card">
+<h3>All Courses</h3>
+<select>
+<option>Typing Mastery</option>
+<option>DCA / ADCA</option>
+<option>HTML / CSS / JavaScript</option>
+<option>Python Programming</option>
+<option>AI & ML Basics</option>
+<option>Web Development</option>
+<option>Ethical Hacking (Theory)</option>
+</select>
+<p style="margin-top:10px">
+AI Explain:  
+हर विषय को छोटे, सरल और व्यवहारिक रूप में समझाया जाएगा।
+</p>
+</div>
+</section>
+
+<section id="practice">
+<div class="card">
+<h3>Virtual Computer Practice</h3>
+<div class="desktop">
+<div class="file">📄 index.html</div>
+<div class="file">📁 Projects</div>
+<div class="file">🧪 Practice Lab</div>
+<div class="file">🗑 Recycle Bin</div>
+</div>
+<p>
+यह कंप्यूटर का अभ्यास है—  
+अब मोबाइल पर।
+</p>
+</div>
+</section>
+
+<section id="editor">
+<div class="card">
+<h3>Built-in Code Editor</h3>
+<textarea id="code" rows="8">
+<!DOCTYPE html>
+<html>
+<body>
+<h1>Hello Gurukul</h1>
+<p>Code Practice Area</p>
+</body>
+</html>
+</textarea>
+<button class="action" onclick="runCode()">Run Code</button>
+<iframe id="output"
+style="width:100%;height:160px;background:#fff;margin-top:10px;">
+</iframe>
+</div>
+</section>
+
+<section id="test">
+<div class="card">
+<h3>Final Test</h3>
+<p>HTML का पूरा नाम क्या है?</p>
+<label><input type="radio" name="q"> Hyper Text Markup Language</label><br>
+<label><input type="radio" name="q"> High Text Machine Language</label><br>
+<button class="action" onclick="finishTest()">Submit Test</button>
+</div>
+</section>
+
+<section id="certificate">
+<div class="card">
+<h3>Certificate</h3>
+<p>
+आपने Digital Gurukul का पाठ्यक्रम सफलतापूर्वक पूर्ण किया।
+</p>
+<button class="action" onclick="downloadCert()">
+Download Certificate (PDF)
+</button>
+</div>
+</section>
+
+<script>
+function openTab(id){
+ localStorage.setItem("tab",id);
+ document.querySelectorAll("section")
+ .forEach(s=>s.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+}
+
+window.onload=()=>{
+ let t=localStorage.getItem("tab")||"home";
+ openTab(t);
+}
+
+function runCode(){
+ document.getElementById("output").srcdoc =
+ document.getElementById("code").value;
+}
+
+function finishTest(){
+ alert("आप परीक्षा में उत्तीर्ण हुए 🙏");
+ document.getElementById("prog").style.width="100%";
+ openTab("certificate");
+}
+
+function downloadCert(){
+ alert("Advanced Version में Auto PDF Certificate जुड़ेगा");
+}
+</script>
+
+</body>
+</html>
